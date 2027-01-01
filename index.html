@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALASMAR TECH — Offline Laptop & PC Hardware Test Lab</title>
+<style>
+  :root {
+    --bg: #050608; --card: #0C1018; --border: rgba(248,250,252,0.09);
+    --copper: #FF6B1A; --cyan: #38BDF8; --text: #F8FAFC; --muted: #9CA3AF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh; padding: 28px;
+    background-image:
+      radial-gradient(ellipse 700px 420px at 15% 5%, rgba(56,189,248,0.08), transparent 70%),
+      radial-gradient(ellipse 700px 420px at 85% 95%, rgba(255,107,26,0.09), transparent 70%);
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 26px; background: var(--card); border: 1px solid var(--border);
+    border-top: 3px solid var(--copper); border-radius: 14px; margin-bottom: 22px;
+  }
+  header h1 { font-size: 20px; letter-spacing: 3px; font-weight: 800; }
+  header h1 span { color: var(--copper); }
+  header .meta { font-size: 12px; color: var(--muted); letter-spacing: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 {
+    font-size: 13px; letter-spacing: 2.5px; color: var(--cyan);
+    text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    background: #131926; color: var(--text); border: 1px solid rgba(255,107,26,0.45);
+    padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 12px;
+    letter-spacing: 1px; cursor: pointer; transition: 0.15s;
+  }
+  button:hover { background: var(--copper); color: #050608; }
+  button.cyan { border-color: rgba(56,189,248,0.45); }
+  button.cyan:hover { background: var(--cyan); color: #050608; }
+  .kbd { display: flex; flex-direction: column; gap: 6px; user-select: none; }
+  .kbd-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .key {
+    min-width: 40px; height: 38px; padding: 0 8px; border-radius: 6px;
+    background: #111622; border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--muted); transition: 0.08s;
+  }
+  .key.active { background: var(--copper); color: #050608; border-color: var(--copper); transform: scale(0.95); }
+  .key.tested { background: rgba(56,189,248,0.18); color: var(--cyan); border-color: var(--cyan); }
+  .status-line { font-size: 12px; color: var(--muted); }
+  .status-line b { color: var(--text); }
+  video { width: 100%; max-height: 220px; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+  .meter-wrap { height: 14px; background: #111622; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+  .meter-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--copper)); transition: width 0.05s; }
+  #pixelOverlay {
+    display: none; position: fixed; inset: 0; z-index: 9999; cursor: pointer;
+    align-items: flex-end; justify-content: center; padding-bottom: 24px;
+  }
+  #pixelTip {
+    background: rgba(5,6,8,0.75); color: #fff; padding: 8px 18px;
+    border-radius: 99px; font-size: 12px; letter-spacing: 1px;
+  }
+  .mouse-box {
+    height: 92px; border-radius: 10px; background: #111622; border: 1px dashed rgba(56,189,248,0.4);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted);
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ALASMAR <span>TECH</span> &nbsp;|&nbsp; HARDWARE TEST LAB</h1>
+    <div class="meta">OFFLINE LAPTOP &amp; PC INSPECTION SUITE &bull; MOHAMMED ALASMAR</div>
+  </div>
+  <div class="meta">@ALASMAR.TECH.EG &bull; +20 12 72728507</div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>1. Screen &amp; Dead Pixel Test</h2>
+    <div class="status-line">Click any color to enter Fullscreen. Click screen to cycle colors, press <b>ESC</b> to exit.</div>
+    <div class="btn-row">
+      <button onclick="startPixelTest(0)">Start Full Cycle</button>
+      <button class="cyan" onclick="startPixelTest(0)">Black (Bleed)</button>
+      <button class="cyan" onclick="startPixelTest(1)">White</button>
+      <button class="cyan" onclick="startPixelTest(2)">Red</button>
+      <button class="cyan" onclick="startPixelTest(3)">Green</button>
+      <button class="cyan" onclick="startPixelTest(4)">Blue</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Stereo Speaker Test (L / R)</h2>
+    <div class="status-line">Verify balanced stereo speakers and headphone jack cleanly offline.</div>
+    <div class="btn-row">
+      <button onclick="playTone(-1, 440)">Left Speaker</button>
+      <button onclick="playTone(1, 520)">Right Speaker</button>
+      <button class="cyan" onclick="playTone(0, 480)">Both Stereo</button>
+      <button onclick="stopTone()">Stop</button>
+    </div>
+    <div class="status-line" id="audioStatus">Status: <b>Ready</b></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Webcam &amp; Microphone Test</h2>
+    <div class="btn-row">
+      <button onclick="startCamMic()">Start Camera + Mic</button>
+      <button class="cyan" onclick="stopCamMic()">Stop</button>
+    </div>
+    <video id="camVideo" autoplay playsinline muted></video>
+    <div class="status-line">Mic Input Level:</div>
+    <div class="meter-wrap"><div class="meter-bar" id="micBar"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Touchpad &amp; Mouse Test</h2>
+    <div class="mouse-box" id="mouseBox" oncontextmenu="return false;">Click Left / Middle / Right or Scroll Here</div>
+    <div class="status-line" id="mouseStats">Left: <b>0</b> &bull; Middle: <b>0</b> &bull; Right: <b>0</b> &bull; Scroll: <b>0</b></div>
+  </div>
+
+  <div class="card wide">
+    <h2>5. Live Keyboard Matrix Tester</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div class="status-line">Last Key: <b id="lastKey">Press any key...</b> &nbsp;|&nbsp; Tested Keys: <b id="testedCount">0</b></div>
+      <button class="cyan" onclick="resetKeys()">Reset Keyboard Test</button>
+    </div>
+    <div class="kbd" id="kbd"></div>
+  </div>
+</div>
+
+<div id="pixelOverlay" onclick="nextColor()">
+  <div id="pixelTip">Click anywhere for next color &bull; ESC to exit</div>
+</div>
+
+<script>
+// 1. Dead Pixel Screen Test
+const colors = ['#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF', '#808080'];
+let colorIdx = 0;
+function startPixelTest(idx) {
+  colorIdx = idx;
+  const ov = document.getElementById('pixelOverlay');
+  ov.style.display = 'flex';
+  ov.style.background = colors[colorIdx];
+  if (ov.requestFullscreen) ov.requestFullscreen().catch(()=>{});
+}
+function nextColor() {
+  colorIdx = (colorIdx + 1) % colors.length;
+  document.getElementById('pixelOverlay').style.background = colors[colorIdx];
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) document.getElementById('pixelOverlay').style.display = 'none';
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('pixelOverlay').style.display = 'none';
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  }
+});
+
+// 2. Stereo Audio Test
+let audioCtx = null, osc = null;
+function stopTone() {
+  if (osc) { try { osc.stop(); } catch{} osc = null; }
+  document.getElementById('audioStatus').innerHTML = 'Status: <b>Stopped</b>';
+}
+function playTone(panVal, freq) {
+  stopTone();
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const panner = audioCtx.createStereoPanner();
+  osc.type = 'sine'; osc.frequency.value = freq;
+  gain.gain.value = 0.18; panner.pan.value = panVal;
+  osc.connect(gain).connect(panner).connect(audioCtx.destination);
+  osc.start();
+  const lbl = panVal < 0 ? 'LEFT Channel' : (panVal > 0 ? 'RIGHT Channel' : 'BOTH Stereo');
+  document.getElementById('audioStatus').innerHTML = 'Playing: <b>' + lbl + ' (' + freq + ' Hz)</b>';
+}
+
+// 3. Camera & Mic
+let stream = null, rafId = null;
+async function startCamMic() {
+  stopCamMic();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    document.getElementById('camVideo').srcObject = stream;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const tick = () => {
+      analyser.getByteFrequencyData(data);
+      const avg = data.reduce((a,b)=>a+b,0) / data.length;
+      document.getElementById('micBar').style.width = Math.min(100, avg * 2.2) + '%';
+      rafId = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (err) {
+    alert('Camera/Mic access error: ' + err.message);
+  }
+}
+function stopCamMic() {
+  if (rafId) cancelAnimationFrame(rafId);
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('camVideo').srcObject = null;
+  document.getElementById('micBar').style.width = '0%';
+}
+
+// 4. Mouse / Touchpad
+let mL = 0, mM = 0, mR = 0, mS = 0;
+const mb = document.getElementById('mouseBox');
+mb.addEventListener('mousedown', (e) => {
+  e.preventDefault();
+  if (e.button === 0) mL++;
+  else if (e.button === 1) mM++;
+  else if (e.button === 2) mR++;
+  document.getElementById('mouseStats').innerHTML = `Left: <b>${mL}</b> &bull; Middle: <b>${mM}</b> &bull; Right: <b>${mR}</b> &bull; Scroll: <b>${mS}</b>`;
+});
+mb.addEventListener('wheel', (e) => {
+  e.preventDefault(); mS += (e.deltaY > 0 ? 1 : -1);
+  document.getElementById('mouseStats').innerHTML = `Left: <b>${mL}</b> &bull; Middle: <b>${mM}</b> &bull; Right: <b>${mR}</b> &bull; Scroll: <b>${mS}</b>`;
+});
+
+// 5. Keyboard Matrix
+const rows = [
+  ['Escape','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','Delete'],
+  ['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal','Backspace'],
+  ['Tab','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','Backslash'],
+  ['CapsLock','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote','Enter'],
+  ['ShiftLeft','KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma','Period','Slash','ShiftRight','ArrowUp'],
+  ['ControlLeft','MetaLeft','AltLeft','Space','AltRight','ControlRight','ArrowLeft','ArrowDown','ArrowRight']
+];
+const labels = {
+  Escape:'ESC',Backquote:'~',Minus:'-',Equal:'=',Backspace:'BKSP',BracketLeft:'[',BracketRight:']',Backslash:'\\',
+  CapsLock:'CAPS',Semicolon:';',Quote:"'",Enter:'ENTER',ShiftLeft:'SHIFT',ShiftRight:'SHIFT',Comma:',',Period:'.',Slash:'/',
+  ControlLeft:'CTRL',ControlRight:'CTRL',MetaLeft:'WIN',AltLeft:'ALT',AltRight:'ALT',Space:'SPACE',Delete:'DEL',
+  ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'
+};
+const kbdEl = document.getElementById('kbd');
+const testedSet = new Set();
+rows.forEach(r => {
+  const rowDiv = document.createElement('div'); rowDiv.className = 'kbd-row';
+  r.forEach(code => {
+    const k = document.createElement('div'); k.className = 'key'; k.dataset.code = code;
+    k.textContent = labels[code] || code.replace('Key','').replace('Digit','');
+    if (code === 'Space') k.style.minWidth = '210px';
+    if (code === 'ShiftLeft' || code === 'Enter' || code === 'Backspace') k.style.minWidth = '78px';
+    rowDiv.appendChild(k);
+  });
+  kbdEl.appendChild(rowDiv);
+});
+window.addEventListener('keydown', (e) => {
+  if (document.getElementById('pixelOverlay').style.display !== 'flex') e.preventDefault();
+  document.getElementById('lastKey').textContent = `${e.key} (${e.code})`;
+  const el = document.querySelector(`.key[data-code="${e.code}"]`);
+  if (el) { el.classList.add('active','tested'); testedSet.add(e.code); }
+  document.getElementById('testedCount').textContent = testedSet.size;
+});
+window.addEventListener('keyup', (e) => {
+  const el = document.querySelector(`.key[data-code="${e.code}"]`);
+  if (el) el.classList.remove('active');
+});
+function resetKeys() {
+  testedSet.clear();
+  document.querySelectorAll('.key').forEach(k => k.classList.remove('active','tested'));
+  document.getElementById('testedCount').textContent = '0';
+  document.getElementById('lastKey').textContent = 'Press any key...';
+}
+</script>
+</body>
+</html>
