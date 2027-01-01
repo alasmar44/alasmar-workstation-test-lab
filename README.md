@@ -1,4 +1,4 @@
-# ALASMAR TECH — Workstation & Laptop Hardware Test Lab
+# ALASMAR TECH: Workstation & Laptop Hardware Test Lab
 
 Zero-dependency offline hardware inspection suite built for pre-purchase checks and technician bench diagnostics on business laptops and mobile workstations (`Dell Precision`, `ThinkPad`, `HP ZBook`).
 
@@ -27,4 +27,4 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Quick-Health.ps1 -NoPause
 
 ## Offline USB Bench Usage
 
-Save `index.html` and `scripts/Quick-Health.ps1` directly onto any technician USB toolkit and double-click `index.html` on any laptop — works with zero internet connection.
+Save `index.html` and `scripts/Quick-Health.ps1` directly onto any technician USB toolkit and double-click `index.html` on any laptop: works with zero internet connection.
